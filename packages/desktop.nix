@@ -31,4 +31,14 @@
 	    xdg-desktop-portal-gtk
 	];
     };
+
+    #services.greetd = {
+    #	enable = true;
+    #	settings = {
+    #	    initial_session = {
+    #		command = "${pkgs.hyprland}/bin/start-hyprland -- -c /etc/greetd/hyprland.lua";
+    #		user = "chevre";
+    #	    };	    
+    #	};
+    #};
 }

@@ -6,5 +6,8 @@
 	tmux 
 	libnotify
 	ripgrep
+	devenv
+	blender
+	p7zip
     ];
 }

@@ -44,6 +44,15 @@ hl.window_rule({
 })
 
 hl.window_rule({
+    name = "float-coding-projects",
+    match = {
+	title = "3dgame"
+    },
+
+    float = true
+})
+
+hl.window_rule({
     name  = "fix-xwayland-drags",
     match = {
         class      = "^$",
