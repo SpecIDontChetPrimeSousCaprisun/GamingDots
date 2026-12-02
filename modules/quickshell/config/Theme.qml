@@ -30,6 +30,27 @@ Singleton {
 	    background: "#1c3538",
 	    backgroundTwo: "#23565b",
 	    bgFormat: ".jpg"
+	},
+	ULTRAKILL: {
+	    accent: "#fc5d5d",
+	    accentTwo: "#b22121",
+	    background: "#0f2435",
+	    backgroundTwo: "#1d3142",
+	    bgFormat: ".jpg"
+	},
+	"Kill It With Fire": {
+	    accent: "#dd5211",
+	    accentTwo: "#dd9311",
+	    background: "#191815",
+	    backgroundTwo: "#2b2b2b",
+	    bgFormat: ".jpg"
+	},
+	"Ready or Not": {
+	    accent: "#c933e8",
+	    accentTwo: "#9731e0",
+	    background: "#092451",
+	    backgroundTwo: "#072a68",
+	    bgFormat: ".jpg"
 	}
     })
 
@@ -41,6 +62,31 @@ Singleton {
 	id: hyprEvalProc
     }
 
+    Process {
+	id: kittyColorsFileProc
+	command: [ "touch", "/home/" + General.user + "/.config/kitty/colors.conf" ]
+    }
+
+    FileView {
+	id: kittyColorsFile
+	path: "/home/" + General.user + "/.config/kitty/colors.conf"  
+	atomicWrites: true  
+    }
+
+    function updateKittyColors(themeData) {
+	let bg = themeData.background
+	let fg = themeData.accent
+	let cursor = themeData.accentTwo
+
+	let content = `
+	    background ${bg}
+	    foreground ${fg}
+	    cursor ${cursor}
+	    `.trim()
+
+	kittyColorsFile.setText(content)
+    }
+
     function loadTheme(theme) {
 	if (!themes[theme]) return;
 
@@ -50,11 +96,11 @@ Singleton {
 	accent2 = themes[theme].accentTwo
 	background = themes[theme].background
 	background2 = themes[theme].backgroundTwo
-	bgProc.command = [ "awww", "img", "/etc/nixos/walls/" + theme + bgFormat ]
+	bgProc.command = [ "awww", "img", "--transition-type", "wipe", "--transition-angle", "30", "--transition-step", "90", "/etc/nixos/walls/" + theme + bgFormat ]
 	bgProc.running = true
 	hyprEvalProc.command = [ "hyprctl", "eval", `hl.config({ general = { col = { active_border = { colors = { "${accent}", "${accent2}" }, angle = 45} } } })` ]
 	hyprEvalProc.running = true
-	console.log(hyprEvalProc.command)
+	updateKittyColors(themes[theme])
     }
 
     Component.onCompleted: {
