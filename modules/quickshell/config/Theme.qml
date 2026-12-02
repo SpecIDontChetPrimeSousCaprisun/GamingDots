@@ -6,6 +6,12 @@ import Quickshell.Hyprland
 import QtQuick
 
 Singleton {
+    id: root
+
+    readonly property string statePath: 
+        (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") 
+	+ "/quickshell/theme-state.json"
+
     property color accent: "#630199"
     property color accent2: "#8005c1"
     property color background: "#06000a"
@@ -73,6 +79,29 @@ Singleton {
 	atomicWrites: true  
     }
 
+    FileView {
+        id: stateFile
+        path: root.statePath
+        watchChanges: false
+        
+        onLoaded: {
+
+        }
+        
+        onAdapterUpdated: writeAdapter()
+        
+        JsonAdapter {
+            id: themeState
+            property string currentTheme: "Satisfactory"  
+            
+            onCurrentThemeChanged: {
+                if (themeState.currentTheme !== "") {
+                    root.applyTheme(themeState.currentTheme)
+                }
+            }
+        }
+    }
+
     function updateKittyColors(themeData) {
 	let bg = themeData.background
 	let fg = themeData.accent
@@ -90,6 +119,12 @@ Singleton {
     function loadTheme(theme) {
 	if (!themes[theme]) return;
 
+	themeState.currentTheme = theme
+    }
+
+    function applyTheme(theme) {
+	if (!themes[theme]) return;
+
 	let bgFormat = themes[theme].bgFormat ? themes[theme].bgFormat : ".png"
 
 	accent = themes[theme].accent
@@ -101,9 +136,5 @@ Singleton {
 	hyprEvalProc.command = [ "hyprctl", "eval", `hl.config({ general = { col = { active_border = { colors = { "${accent}", "${accent2}" }, angle = 45} } } })` ]
 	hyprEvalProc.running = true
 	updateKittyColors(themes[theme])
-    }
-
-    Component.onCompleted: {
-	loadTheme("Satisfactory");
     }
 }
