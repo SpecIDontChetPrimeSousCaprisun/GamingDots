@@ -69,6 +69,7 @@ ColumnLayout {
 
 		if (modelData.runInTerminal) cmd = ["kitty", ...cmd]
 
+		Theme.loadTheme(modelData.name)
 		Quickshell.execDetached(cmd)
 		Dashboard.dashboardVisible = false
 	    }
