@@ -15,6 +15,7 @@
 	grim
 	slurp
 	wl-clipboard
+	mpv
 	inputs.drift.packages.${pkgs.system}.default
     ];
 

@@ -57,6 +57,13 @@ Singleton {
 	    background: "#092451",
 	    backgroundTwo: "#072a68",
 	    bgFormat: ".jpg"
+	},
+	"Sober": {
+	    accent: "#fc1414",
+	    accentTwo: "#9e1717",
+	    background: "#0f0202",
+	    backgroundTwo: "#3d3d3d",
+	    bgFormat: ".jpg"
 	}
     })
 
@@ -70,12 +77,12 @@ Singleton {
 
     Process {
 	id: kittyColorsFileProc
-	command: [ "touch", "/home/" + General.user + "/.config/kitty/colors.conf" ]
+	command: [ "touch", "/home/chevre/.config/kitty/colors.conf" ]
     }
 
     FileView {
 	id: kittyColorsFile
-	path: "/home/" + General.user + "/.config/kitty/colors.conf"  
+	path: "/home/chevre/.config/kitty/colors.conf"  
 	atomicWrites: true  
     }
 
@@ -131,7 +138,7 @@ Singleton {
 	accent2 = themes[theme].accentTwo
 	background = themes[theme].background
 	background2 = themes[theme].backgroundTwo
-	bgProc.command = [ "awww", "img", "--transition-type", "wipe", "--transition-angle", "30", "--transition-step", "90", "/etc/nixos/walls/" + theme + bgFormat ]
+	bgProc.command = [ "awww", "img", "--transition-type", "wipe", "--transition-angle", String(Math.floor(Math.random() * 360)), "--transition-step", "90", "/etc/nixos/walls/" + theme + bgFormat ]
 	bgProc.running = true
 	hyprEvalProc.command = [ "hyprctl", "eval", `hl.config({ general = { col = { active_border = { colors = { "${accent}", "${accent2}" }, angle = 45} } } })` ]
 	hyprEvalProc.running = true

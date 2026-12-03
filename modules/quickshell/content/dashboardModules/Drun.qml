@@ -71,6 +71,7 @@ ColumnLayout {
 
 		Theme.loadTheme(modelData.name)
 		Quickshell.execDetached(cmd)
+		searchBar.text = ""
 		Dashboard.dashboardVisible = false
 	    }
 

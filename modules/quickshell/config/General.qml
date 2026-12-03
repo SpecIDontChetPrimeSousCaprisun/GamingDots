@@ -17,10 +17,5 @@ Singleton {
 	stdout: StdioCollector {
 	    onStreamFinished: user = text.trim()
 	}
-
-	onExited: {
-	    Theme.kittyColorsFileProc.command = [ "touch", "/home/" + user + "/.config/kitty/colors.conf" ]
-	    Theme.kittyColorsFile.path = "/home/" + user + "/.config/kitty/colors.conf"  
-	}
     }
 }
