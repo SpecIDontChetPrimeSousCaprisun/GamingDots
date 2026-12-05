@@ -6,9 +6,7 @@
 
     environment.systemPackages = with pkgs; [
 	kitty
-	librewolf
 	pavucontrol
-	vesktop
 	fastfetch
 	awww
 	quickshell

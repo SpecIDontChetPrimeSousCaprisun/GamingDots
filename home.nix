@@ -13,4 +13,19 @@
     home.file.".zprofile".source = ./modules/zprofile;
 
     xdg.configFile."kitty/kitty.conf".source = ./modules/kitty/kitty.conf;
+
+    programs.librewolf = {
+	enable = true;
+	settings = {
+	    "webgl.disabled" = false;
+	};
+	profiles.default = {
+	    userChrome = builtins.readFile ./modules/librewolf/userChrome.css;
+	    userContent = builtins.readFile ./modules/librewolf/userContent.css;
+	};
+    };
+
+    programs.vesktop = {
+	enable = true;
+    };
 }
