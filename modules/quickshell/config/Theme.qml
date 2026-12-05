@@ -201,6 +201,12 @@ Singleton {
 	atomicWrites: true
     }
 
+    FileView {
+	id: millenniumCss
+	path: "/home/chevre/.config/millennium/quick.css"
+	atomicWrites: true
+    }
+
     function updateVesktopCss(themeData) {
 	let current = vesktopCss.text() || ""
 	
@@ -234,6 +240,16 @@ Singleton {
 	}
 	
 	vesktopCss.setText(current)
+	millenniumCss.setText(`
+/* Quick CSS file created by Millennium */
+* {
+    --minimal_dark_color: ${themeData.accent} !important;
+    --minimal_dark_blacker: ${themeData.backgroundTwo} !important;
+    --minimal_dark_blacker_alt: ${themeData.background} !important;
+    border-radius: 0px !important;
+    font-family: JetbrainsMono Nerd Font;
+}
+	`.trim())
     }
 
     function loadTheme(theme) {
