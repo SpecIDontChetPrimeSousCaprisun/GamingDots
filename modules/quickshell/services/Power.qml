@@ -20,6 +20,11 @@ Singleton {
 	    name: "Lock",
 	    icon: "",
 	    command: [ "qs", "ipc", "call", "lock", "lock" ]
+	},
+	{
+	    name: "Hibernate",
+	    icon: "󰒲",
+	    command: [ "sh", "-c", "qs ipc call lock lock && systemctl hibernate" ]
 	}
     ]
 }

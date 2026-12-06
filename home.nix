@@ -18,6 +18,18 @@
 	enable = true;
 	settings = {
 	    "webgl.disabled" = false;
+	    "privacy.resistFingerprinting" = false;
+	    "privacy.fingerprintingProtection" = true;
+	    "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
+	    "privacy.sanitize.sanitizeOnShutdown" = false;
+	};
+	policies = {
+	    ExtensionSettings = {
+		"{3c078156-979c-498b-8990-85f7987dd929}" = {
+		    installation_mode = "force_installed";
+		    install_url = "https://addons.mozilla.org/firefox/downloads/latest/sidebery/latest.xpi";
+		};
+	    };
 	};
 	profiles.default = {
 	    userChrome = builtins.readFile ./modules/librewolf/userChrome.css;

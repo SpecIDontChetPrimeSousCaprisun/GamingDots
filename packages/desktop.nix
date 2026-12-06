@@ -15,6 +15,9 @@
 	wl-clipboard
 	mpv
 	inputs.drift.packages.${pkgs.system}.default
+	cava
+	cmatrix
+	btop
     ];
 
     programs.zsh.enable = true;
@@ -29,6 +32,13 @@
 	extraPortals = with pkgs; [
 	    xdg-desktop-portal-gtk
 	];
+    };
+
+    home-manager.users.chevre = {
+	dconf = {
+	    enable = true;
+	    settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+	};
     };
 
     #services.greetd = {
