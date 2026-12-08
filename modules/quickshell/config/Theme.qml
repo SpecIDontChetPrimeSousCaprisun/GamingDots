@@ -64,6 +64,13 @@ Singleton {
 	    background: "#0f0202",
 	    backgroundTwo: "#3d3d3d",
 	    bgFormat: ".jpg"
+	},
+	"Dead by Daylight": {
+	    accent: "#f96d02",
+	    accentTwo: "#f92b02",
+	    background: "#0f0202",
+	    backgroundTwo: "#3d3d3d",
+	    bgFormat: ".jpg"
 	}
     })
 
