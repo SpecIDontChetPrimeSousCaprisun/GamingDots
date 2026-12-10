@@ -29,6 +29,10 @@
 		    installation_mode = "force_installed";
 		    install_url = "https://addons.mozilla.org/firefox/downloads/latest/sidebery/latest.xpi";
 		};
+		"addon@darkreader.org" = {
+		    install_url = "https://addons.mozilla.org/firefox/downloads/latest/darkreader/latest.xpi";
+		    installation_mode = "force_installed";
+		};
 	    };
 	};
 	profiles.default = {

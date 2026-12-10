@@ -30,4 +30,12 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
+  fileSystems."/games" = {
+    device = "/dev/disk/by-uuid/82f5a0c4-96e5-477b-b009-eb2c0f5e81af";
+    fsType = "ext4"; 
+    options = [
+      "nofail"     
+    ];
+  };
 }
