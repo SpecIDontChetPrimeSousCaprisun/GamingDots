@@ -11,6 +11,7 @@
 	    ./audio.nix
 	    ./packages.nix
 	    ./pam.nix
+	    ./hosts.nix
 	];
 
     services.openssh.enable = true;

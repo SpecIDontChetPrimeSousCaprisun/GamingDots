@@ -9,5 +9,6 @@
 	devenv
 	blender
 	p7zip
+	bat
     ];
 }
