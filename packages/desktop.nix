@@ -14,10 +14,10 @@
 	slurp
 	wl-clipboard
 	mpv
-	inputs.drift.packages.${pkgs.system}.default
 	cava
 	cmatrix
 	btop
+	nix-search-tv
     ];
 
     programs.zsh.enable = true;
@@ -40,14 +40,4 @@
 	    settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 	};
     };
-
-    #services.greetd = {
-    #	enable = true;
-    #	settings = {
-    #	    initial_session = {
-    #		command = "${pkgs.hyprland}/bin/start-hyprland -- -c /etc/greetd/hyprland.lua";
-    #		user = "chevre";
-    #	    };	    
-    #	};
-    #};
 }

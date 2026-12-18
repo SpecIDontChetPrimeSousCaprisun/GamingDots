@@ -8,12 +8,7 @@
 	};
 
 	drift = {
-	    url = "github:socatlolmeow/drift";
-	    inputs.nixpkgs.follows = "nixpkgs";
-	};
-
-	millennium = {
-	    url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+	    url = "github:drift-hq/drift";
 	    inputs.nixpkgs.follows = "nixpkgs";
 	};
     };
